@@ -62,6 +62,11 @@ button.secondary:hover {
   background: var(--background);
 }
 
+button.danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
 :focus-visible {
   outline: 3px solid #5fb3aa;
   outline-offset: 2px;
@@ -95,16 +100,19 @@ button.secondary:hover {
   background: var(--surface);
 }
 
-.auth form {
+.auth form,
+.form {
   display: grid;
 }
 
-.auth label {
+.auth label,
+.form label {
   margin-top: 0.75rem;
   font-size: 0.9rem;
 }
 
-.auth input {
+.auth input,
+.form input {
   width: 100%;
   padding: 0.6rem 0.7rem;
   border: 1px solid #83928f;
@@ -194,4 +202,71 @@ button.secondary:hover {
 .rent {
   font-size: 1.2rem;
   font-weight: 700;
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.page-title h1 {
+  margin: 0;
+}
+
+.properties > .message {
+  margin: 0 0 1rem;
+}
+
+.empty {
+  padding: 3rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card h2,
+.card dd {
+  overflow-wrap: anywhere;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+/* 物件の登録・編集フォーム */
+.dialog {
+  width: min(440px, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+}
+
+.dialog::backdrop {
+  background: rgb(29 43 42 / 50%);
+}
+
+.dialog h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
 }

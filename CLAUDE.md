@@ -5,7 +5,7 @@
 ## 概要
 
 Supabase認証付きの不動産管理Webアプリ(React + Vite、JavaScript)。
-物件データは現在ダミー(`src/data/properties.js`)で、Supabaseは認証にのみ使用している。
+ログインしたユーザーが、自分の物件(物件名・家賃・エリア名・間取り)を登録・表示・編集・削除できる。
 
 リポジトリ: https://github.com/tkazuhisa3145-prog/realestate-app
 
@@ -26,6 +26,14 @@ Supabase認証付きの不動産管理Webアプリ(React + Vite、JavaScript)。
 - ログインが必要な画面は、`src/App.jsx` の `RequireAuth` の中にルートを追加する。
 - 会員登録は、Supabaseのメール確認が無効(即ログイン)でも有効(確認メールの案内を表示)でも動くようにしている。
 - 認証エラーの日本語メッセージは `src/lib/authErrors.js` で管理する。
+
+## 物件データ
+
+- テーブルとRLSの定義は `supabase/migrations/` のSQL。Supabase管理画面の SQL Editor で手動実行する(CLIは未導入)。
+- 実行済みのSQLは書き換えず、変更するときは新しい日時のファイルを追加する。
+- 「自分の物件のみ」の制限はRLSで行う。React側では `user_id` の絞り込みも送信もしない(登録時はDBの既定値 `auth.uid()` が入る)。
+- テーブル操作は `src/lib/properties.js` にまとめ、画面から直接 `supabase.from()` を呼ばない。列を増やすときは同ファイルの `COLUMNS` も更新する。
+- 登録と編集は `src/components/PropertyFormDialog.jsx` を共用する。
 
 ## 環境変数と機密情報
 
