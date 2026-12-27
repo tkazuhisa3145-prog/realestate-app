@@ -35,9 +35,13 @@ Supabase認証付きの不動産管理Webアプリ(React + Vite、JavaScript)。
 - テーブル操作は `src/lib/properties.js` にまとめ、画面から直接 `supabase.from()` を呼ばない。列を増やすときは同ファイルの `COLUMNS` も更新する。
 - 登録と編集は `src/components/PropertyFormDialog.jsx` を共用する。
 
+## デプロイ情報
+
+- 本番URL：https://realestate-app-gamma-sepia.vercel.app
+- Supabaseプロジェクト名：realestate-app
+
 ## 公開(Vercel)
 
-- 公開URL: https://realestate-app-gamma-sepia.vercel.app
 - `main` へのプッシュで本番サイトに自動デプロイされる。プッシュ前に `npm run build` と画面の動作を確認すること。
 - `vercel.json` で、どのURLでも `index.html` を返す(画面遷移は React Router が行うため)。
 - 環境変数はVercel側で管理し、現在は Production にのみ登録している。ビルド時に埋め込まれるため、変更後は再デプロイが必要。
