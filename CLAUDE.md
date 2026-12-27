@@ -2,28 +2,43 @@
 
 このファイルは、Claude Code がこのリポジトリで作業する際のガイドです。
 
-## プロジェクトの状態
+## 概要
 
-- `realestate-app`(不動産アプリ)のリポジトリ。
-- 現時点ではアプリのコードはまだなく、技術スタック・機能要件・ディレクトリ構成はいずれも未決定。
-- 未決定の事項は推測で進めず、ユーザーに確認すること。
+Supabase認証付きの不動産管理Webアプリ(React + Vite、JavaScript)。
+物件データは現在ダミー(`src/data/properties.js`)で、Supabaseは認証にのみ使用している。
 
 リポジトリ: https://github.com/tkazuhisa3145-prog/realestate-app
+
+## コマンド
+
+- `npm install` — 依存パッケージのインストール
+- `npm run dev` — 開発サーバーの起動(http://localhost:5173)
+- `npm run build` — `dist/` への本番ビルド
+- `npm run preview` — ビルド結果の確認
+
+テストとリントは未導入。
+
+## 認証と画面遷移の仕組み
+
+- `src/contexts/AuthContext.jsx` が `onAuthStateChange` でセッションを監視し、`useAuth()` で提供する。
+- 画面遷移は `src/components/RouteGuards.jsx` に集約している。`RequireAuth` は未ログインを `/login` へ、`GuestOnly` はログイン済みを `/properties` へ移動させる。
+- そのため、ログイン・登録・ログアウトの処理側では `navigate()` を呼ばない。セッションが変われば自動で遷移する。
+- ログインが必要な画面は、`src/App.jsx` の `RequireAuth` の中にルートを追加する。
+- 会員登録は、Supabaseのメール確認が無効(即ログイン)でも有効(確認メールの案内を表示)でも動くようにしている。
+- 認証エラーの日本語メッセージは `src/lib/authErrors.js` で管理する。
+
+## 環境変数と機密情報
+
+- `.env` に `VITE_SUPABASE_URL` と `VITE_SUPABASE_PUBLISHABLE_KEY` を設定する(雛形は `.env.example`)。
+- `.env` はコミットしない。このリポジトリは公開されているため、顧客の個人情報やパスワードも含めないこと。
+- `VITE_` で始まる値はブラウザに公開される。Supabaseの Secret key / service_role key は絶対に使わない。
+- 画面側のログイン判定だけではデータは守れない。Supabaseにテーブルを作るときは、必ず RLS(行レベルセキュリティ)を有効にする。
+
+## 規約
+
+- コード内のコメントと画面の文言は日本語で書く。
 
 ## 開発環境
 
 - Windows 11 / PowerShell。
 - プロジェクトのパスに日本語(`ドキュメント`)が含まれ、OneDrive の同期対象になっている。パスは必ず引用符で囲むこと。
-
-## 機密情報
-
-- API キー、パスワード、`.env`、顧客の個人情報はコミットしない。
-- 最初のコードを追加するときに、技術スタックに合わせた `.gitignore` も追加すること。
-
-## このファイルの更新
-
-技術スタックが決まったら、次の内容を追記すること。
-
-- 開発サーバーの起動、ビルド、リント、テスト(単一テストの実行方法を含む)のコマンド
-- 複数のファイルを読まないと分からない全体構成
-- このプロジェクト固有の規約

@@ -1,0 +1,17 @@
+# 環境変数(接続情報)
+.env
+.env.*
+!.env.example
+
+# 依存パッケージ・ビルド成果物
+node_modules
+dist
+*.local
+
+# ログ・OS・エディタ
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+.idea
