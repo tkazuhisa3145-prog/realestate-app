@@ -1,0 +1,6 @@
+# Vercelにアップロードしないファイル
+.env
+.env.*
+.claude
+dist
+node_modules
